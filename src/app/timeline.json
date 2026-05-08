@@ -1,0 +1,31 @@
+{
+  "eventName": "TechSolve Timeline",
+  "subtitle": "Live command center for teams, mentors, and judges",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "days": [
+    {
+      "label": "Day 1",
+      "date": "2026-05-09",
+      "items": [
+        { "start": "07:00", "end": "08:00", "title": "Khai mạc & Công bố đề thi", "type": "ceremony" },
+        { "start": "08:00", "end": "12:00", "title": "Hacking Time: Giai đoạn 1", "type": "hacking" },
+        { "start": "12:00", "end": "13:00", "title": "Nghỉ trưa", "type": "break" },
+        { "start": "13:00", "end": "20:00", "title": "Hacking Time: Giai đoạn 2", "type": "hacking" },
+        { "start": "20:00", "end": "21:00", "title": "Nghỉ tối", "type": "break" },
+        { "start": "21:00", "end": "22:30", "title": "Kiểm tra tiến độ lần 1", "type": "checkpoint" }
+      ]
+    },
+    {
+      "label": "Day 2",
+      "date": "2026-05-10",
+      "items": [
+        { "start": "07:00", "end": "08:00", "title": "Kiểm tra tiến độ lần 2", "type": "checkpoint" },
+        { "start": "08:00", "end": "13:00", "title": "Hacking Time: Giai đoạn 3", "type": "hacking" },
+        { "start": "13:00", "end": "14:00", "title": "Đóng cổng nộp bài & Nghỉ trưa", "type": "submission" },
+        { "start": "14:00", "end": "17:30", "title": "Vòng Demo & Pitching", "type": "demo" },
+        { "start": "17:30", "end": "18:00", "title": "Khán giả trải nghiệm sản phẩm", "type": "showcase" },
+        { "start": "18:00", "end": "20:00", "title": "Trao giải & Bế mạc", "type": "award" }
+      ]
+    }
+  ]
+}
