@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import timeline from "./timeline.json";
 import { useEffect, useMemo, useState } from "react";
 
@@ -96,19 +97,28 @@ export default function Home() {
   const active = current ?? next ?? last;
   const status = current ? "Đang diễn ra" : next ? "Sắp tới" : "Hoàn tất";
   const countdownTarget = current?.endAt ?? next?.startAt;
+  const hackingStart = items.find((item) => item.type === "hacking")?.startAt;
+  const submissionGate = items.find((item) => item.type === "submission")?.startAt;
+  const isHackingWindow = Boolean(hackingStart && submissionGate && now >= hackingStart && now < submissionGate);
+  const hackingRemainingMs = submissionGate ? submissionGate.getTime() - now.getTime() : 0;
 
   return (
     <main className="min-h-screen bg-[#070b12] bg-[image:linear-gradient(90deg,rgba(7,11,18,.88),rgba(7,11,18,.56),rgba(7,11,18,.9)),url('/BG.png')] bg-cover bg-center bg-fixed text-white">
       <div className="min-h-screen bg-[radial-gradient(circle_at_16%_12%,rgba(118,255,221,.18),transparent_28%),linear-gradient(180deg,rgba(0,0,0,.14),rgba(0,0,0,.72))]">
         <section className="mx-auto grid min-h-screen w-full max-w-7xl gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:px-12 lg:py-12">
           <header className="flex flex-col justify-between border-white/15 lg:border-r lg:pr-10">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.55em] text-[#9fffee]/70">
-                GMT+7 · Live schedule
+            <div className="w-full max-w-[25rem] lg:w-[25rem]">
+              <Image
+                src="/techsolve1.png"
+                alt="TechSolve"
+                width={1000}
+                height={403}
+                className="mt-6 h-auto w-full"
+                priority
+              />
+              <p className="mt-5 text-center text-lg leading-6 tracking-[-0.02em] text-white/64">
+                Connect the piece. Create the future
               </p>
-              <h1 className="mt-6 max-w-xl text-[4.8rem] font-normal uppercase leading-[0.78] tracking-[-0.09em] text-white sm:text-[6.5rem] lg:text-[7vw]">
-                Tech<br />Solve
-              </h1>
             </div>
 
             <div className="mt-10 max-w-md border-y border-white/15 py-6">
@@ -121,12 +131,12 @@ export default function Home() {
                     {active?.title}
                   </div>
                   <div className="mt-2 font-mono text-sm text-white/52">
-                    {active?.dayLabel} · {active?.start}—{active?.end}
+                    {active?.dayLabel} · {active?.start} {active?.end}
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="font-mono text-4xl font-normal tracking-[-0.08em] text-white">
-                    {mounted ? formatClock(now) : "--:--:--"}
+                    {mounted ? formatClock(now) : "00:00:00"}
                   </div>
                   <div className="mt-1 text-xs text-white/45">
                     {mounted ? formatDate(now) : "Đang đồng bộ"}
@@ -138,9 +148,21 @@ export default function Home() {
                   {current ? "Kết thúc sau" : next ? "Bắt đầu sau" : "Timer"}
                 </span>
                 <span className="font-mono text-5xl font-normal tracking-[-0.09em] text-[#9fffee]">
-                  {mounted && countdownTarget ? getCountdown(countdownTarget.getTime() - now.getTime()) : "--:--:--"}
+                  {mounted && countdownTarget ? getCountdown(countdownTarget.getTime() - now.getTime()) : "00:00:00"}
                 </span>
               </div>
+              {mounted && isHackingWindow && (
+                <div className="mt-7 border-t border-white/12 pt-5">
+                  <div className="flex items-end justify-between gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.3em] text-white/40">
+                      Còn lại đến thời gian nộp bài
+                    </span>
+                    <span className="font-mono text-3xl font-normal tracking-[-0.08em] text-[#d7ff5f]">
+                      {getCountdown(hackingRemainingMs)}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </header>
 
@@ -150,9 +172,14 @@ export default function Home() {
                 <p className="font-mono text-xs uppercase tracking-[0.45em] text-[#d7ff5f]/70">
                   Full timeline
                 </p>
-                <h2 className="mt-2 text-4xl font-normal uppercase tracking-[-0.06em] text-white sm:text-5xl">
-                  TechSolve Timeline
-                </h2>
+                <Image
+                  src="/techsolve2.png"
+                  alt="TechSolve Timeline"
+                  width={2048}
+                  height={411}
+                  className="mt-2 h-auto w-72 sm:w-[28rem]"
+                  priority
+                />
               </div>
               <div className="hidden font-mono text-xs uppercase tracking-[0.35em] text-white/40 sm:block">
                 realtime view
@@ -205,7 +232,7 @@ export default function Home() {
                               <div>{item.end}</div>
                             </div>
 
-                            <div className="border-b border-white/14 pb-5 pr-2">
+                            <div className="pb-5 pr-2">
                               <div className="flex flex-wrap items-center gap-3">
                                 <h4 className={`text-xl font-normal uppercase leading-tight tracking-[-0.04em] ${isCurrent ? "text-[#d7ff5f]" : "text-white"}`}>
                                   {item.title}
